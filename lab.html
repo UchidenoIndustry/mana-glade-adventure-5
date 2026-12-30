@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>冒険5 ベンチマーク縦切り — 陽だまりのマナ渓谷 (480×270)</title>
+  </head>
+  <body>
+    <div id="app">
+      <header id="topbar">
+        <div class="brand">
+          <span class="badge">ADVENTURE 5 LAB</span>
+          <h1>陽だまりのマナ渓谷 <small>480×270 最高峰ドット絵ベンチマーク</small></h1>
+        </div>
+        <div class="track-group" role="group" aria-label="Track selector">
+          <button class="track-btn" data-track="code" title="キー 1">① コード極限</button>
+          <button class="track-btn" data-track="hybrid" title="キー 2">② ハイブリッド</button>
+          <button class="track-btn active" data-track="hybrid25" title="キー 3">②.5 描き込み背景+動的</button>
+          <button class="track-btn" data-track="ref" title="キー 4">③ AI理論上限（静止画）</button>
+          <button class="track-btn" data-track="split-2-25" title="キー 5">◧ ② vs ②.5</button>
+          <button class="track-btn" data-track="split-25-3" title="キー 6">◧ ②.5 vs ③</button>
+        </div>
+        <div class="right-actions">
+          <a href="./" class="mini-btn" style="text-decoration:none; color:#fce68a; border-color:rgba(252,230,138,0.55); background:rgba(90,64,22,0.45);">▶ 冒険5 ステージ(3エリア)</a>
+          <a href="./rd-compare.html" class="mini-btn" style="text-decoration:none; color:#a7f3d0; border-color:rgba(110,231,183,0.45);">🧪 RD PNG比較</a>
+          <a href="./cutter.html" class="mini-btn" style="text-decoration:none; color:#65e2de; border-color:rgba(101,226,222,0.45);">✂ パーツ切り出しツール</a>
+          <button id="toggle-bar-btn" class="mini-btn" title="キー H で純粋鑑賞モード">H: 鑑賞モード</button>
+        </div>
+      </header>
+
+      <main id="stage-wrap">
+        <canvas id="game-canvas" width="480" height="270"></canvas>
+        <div id="split-overlay" class="hidden">
+          <input id="split-slider" type="range" min="0" max="100" value="50" aria-label="比較ワイプ位置" />
+          <div id="split-label-left" class="split-tag left"></div>
+          <div id="split-label-right" class="split-tag right"></div>
+        </div>
+        <div id="pure-hint" class="hidden">Hキーで検証バーを再表示</div>
+      </main>
+
+      <footer id="controls-bar">
+        <div class="toggles">
+          <label class="pill"><input type="checkbox" id="opt-shadows" checked /><span>[L] 樹冠影・木漏れ日・影減光</span></label>
+          <label class="pill"><input type="checkbox" id="opt-water" checked /><span>[R] 水面反転反射・流花びら</span></label>
+          <label class="pill"><input type="checkbox" id="opt-atmo" checked /><span>[G] 光条・ランタン光・前景葉</span></label>
+          <label class="pill"><input type="checkbox" id="opt-life" checked /><span>[E] 生きた環境（草・蝶・鳥）</span></label>
+          <label class="pill"><input type="checkbox" id="opt-hud" checked /><span>[U] ドット絵UI＆顔アイコン</span></label>
+        </div>
+        <div class="help-line">
+          <span>移動: <kbd>WASD</kbd>/<kbd>↑↓←→</kbd></span>
+          <span>ダッシュ: <kbd>Shift</kbd></span>
+          <span>斬撃: <kbd>Space</kbd>/<kbd>Click</kbd></span>
+          <span>切替: <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd><kbd>5</kbd><kbd>6</kbd></span>
+          <span id="status-readout">日向 / 広場</span>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

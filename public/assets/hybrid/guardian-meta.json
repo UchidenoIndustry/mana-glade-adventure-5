@@ -1,0 +1,38 @@
+{
+  "fullW": 96,
+  "fullH": 84,
+  "parts": {
+    "torso": {
+      "file": "guardian-torso.png",
+      "ox": -21,
+      "oy": -41,
+      "w": 43,
+      "h": 69,
+      "pixels": 1496
+    },
+    "wing-l": {
+      "file": "guardian-wing-l.png",
+      "ox": -43,
+      "oy": -27,
+      "w": 26,
+      "h": 47,
+      "pixels": 587
+    },
+    "wing-r": {
+      "file": "guardian-wing-r.png",
+      "ox": 17,
+      "oy": -27,
+      "w": 26,
+      "h": 47,
+      "pixels": 595
+    },
+    "tail": {
+      "file": "guardian-tail.png",
+      "ox": -8,
+      "oy": 27,
+      "w": 16,
+      "h": 14,
+      "pixels": 92
+    }
+  }
+}

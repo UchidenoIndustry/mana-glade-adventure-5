@@ -1,0 +1,15 @@
+# Local secrets (NEVER commit API keys!)
+.env
+.env.local
+*.local.json
+
+# Raw intermediate AI generation files (keep repository lean)
+work/
+
+# Build & runtime artifacts
+node_modules
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+*.log

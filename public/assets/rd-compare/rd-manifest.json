@@ -1,0 +1,355 @@
+{
+  "updatedAt": "2026-12-30T06:12:34.354702+00:00",
+  "model": "rd_pro",
+  "lastRunCostUsd": 0.26,
+  "remainingBalanceUsd": 4.34,
+  "providerMeta": {
+    "pixellab": {
+      "provider": "pixellab",
+      "model": "pixflux",
+      "updatedAt": "2026-12-29T11:28:09.254290+00:00"
+    },
+    "gemini": {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-image-preview",
+      "rawMimeType": "image/jpeg",
+      "updatedAt": "2026-12-29T13:48:28.876772+00:00"
+    },
+    "rd": {
+      "provider": "rd",
+      "model": "rd_pro",
+      "rawMimeType": "image/png",
+      "updatedAt": "2026-12-30T06:12:32.478170+00:00"
+    }
+  },
+  "items": [
+    {
+      "id": "area3-bg",
+      "kind": "background",
+      "label": "③ 蒼晶の聖域 — 480×270 空背景",
+      "baselineUrl": "baseline/area3-clean-bg.png",
+      "baselineMetrics": {
+        "width": 480,
+        "height": 270,
+        "fileBytes": 211836,
+        "opaquePx": 129600,
+        "uniqueColors": 27785,
+        "edgeWhiteFringePx": 0,
+        "enclosedWhiteLeakPx": 0,
+        "latticeCrispnessPct": 34.7
+      },
+      "rdUrl": "area3-bg-rd.png",
+      "rdMetrics": {
+        "width": 480,
+        "height": 270,
+        "fileBytes": 52248,
+        "opaquePx": 129600,
+        "uniqueColors": 33,
+        "edgeWhiteFringePx": 0,
+        "enclosedWhiteLeakPx": 0,
+        "latticeCrispnessPct": 96.5
+      },
+      "providers": {
+        "pixellab": {
+          "url": "area3-bg-pixellab.png",
+          "metrics": {
+            "width": 200,
+            "height": 112,
+            "fileBytes": 9301,
+            "opaquePx": 22400,
+            "uniqueColors": 25,
+            "edgeWhiteFringePx": 0,
+            "enclosedWhiteLeakPx": 0,
+            "latticeCrispnessPct": 97.7
+          }
+        },
+        "gemini": {
+          "url": "area3-bg-gemini.png",
+          "metrics": {
+            "width": 480,
+            "height": 270,
+            "fileBytes": 189574,
+            "opaquePx": 129600,
+            "uniqueColors": 36532,
+            "edgeWhiteFringePx": 0,
+            "enclosedWhiteLeakPx": 0,
+            "latticeCrispnessPct": 20.3
+          }
+        },
+        "rd": {
+          "url": "area3-bg-rd.png",
+          "metrics": {
+            "width": 480,
+            "height": 270,
+            "fileBytes": 52248,
+            "opaquePx": 129600,
+            "uniqueColors": 33,
+            "edgeWhiteFringePx": 0,
+            "enclosedWhiteLeakPx": 0,
+            "latticeCrispnessPct": 96.5
+          }
+        }
+      }
+    },
+    {
+      "id": "area2-bg",
+      "kind": "background",
+      "label": "② 古木と滝の回廊 — 480×270 空背景",
+      "baselineUrl": "baseline/area2-clean-bg.png",
+      "baselineMetrics": {
+        "width": 480,
+        "height": 270,
+        "fileBytes": 220301,
+        "opaquePx": 129600,
+        "uniqueColors": 34732,
+        "edgeWhiteFringePx": 0,
+        "enclosedWhiteLeakPx": 5,
+        "latticeCrispnessPct": 36.3
+      },
+      "rdUrl": "area2-bg-rd.png",
+      "rdMetrics": {
+        "width": 480,
+        "height": 270,
+        "fileBytes": 88096,
+        "opaquePx": 129600,
+        "uniqueColors": 32,
+        "edgeWhiteFringePx": 0,
+        "enclosedWhiteLeakPx": 39,
+        "latticeCrispnessPct": 100.0
+      },
+      "providers": {
+        "pixellab": null,
+        "gemini": {
+          "url": "area2-bg-gemini.png",
+          "metrics": {
+            "width": 480,
+            "height": 270,
+            "fileBytes": 224331,
+            "opaquePx": 129600,
+            "uniqueColors": 47524,
+            "edgeWhiteFringePx": 0,
+            "enclosedWhiteLeakPx": 1,
+            "latticeCrispnessPct": 41.2
+          }
+        },
+        "rd": {
+          "url": "area2-bg-rd.png",
+          "metrics": {
+            "width": 480,
+            "height": 270,
+            "fileBytes": 88096,
+            "opaquePx": 129600,
+            "uniqueColors": 32,
+            "edgeWhiteFringePx": 0,
+            "enclosedWhiteLeakPx": 39,
+            "latticeCrispnessPct": 100.0
+          }
+        }
+      }
+    },
+    {
+      "id": "part-tree-ne",
+      "kind": "part",
+      "label": "古大樹（枝すき間透過）",
+      "baselineUrl": "baseline/part-tree-ne.png",
+      "baselineMetrics": {
+        "width": 86,
+        "height": 111,
+        "fileBytes": 15393,
+        "opaquePx": 5614,
+        "uniqueColors": 4044,
+        "edgeWhiteFringePx": 0,
+        "enclosedWhiteLeakPx": 0,
+        "latticeCrispnessPct": 49.1
+      },
+      "rdUrl": "part-tree-ne-rd.png",
+      "rdMetrics": {
+        "width": 96,
+        "height": 112,
+        "fileBytes": 10727,
+        "opaquePx": 5930,
+        "uniqueColors": 25,
+        "edgeWhiteFringePx": 0,
+        "enclosedWhiteLeakPx": 0,
+        "latticeCrispnessPct": 97.4
+      },
+      "providers": {
+        "pixellab": {
+          "url": "part-tree-ne-pixellab.png",
+          "metrics": {
+            "width": 96,
+            "height": 112,
+            "fileBytes": 7337,
+            "opaquePx": 4617,
+            "uniqueColors": 45,
+            "edgeWhiteFringePx": 0,
+            "enclosedWhiteLeakPx": 0,
+            "latticeCrispnessPct": 83.9
+          }
+        },
+        "gemini": {
+          "url": "part-tree-ne-gemini.png",
+          "metrics": {
+            "width": 90,
+            "height": 112,
+            "fileBytes": 14797,
+            "opaquePx": 5876,
+            "uniqueColors": 4887,
+            "edgeWhiteFringePx": 6,
+            "enclosedWhiteLeakPx": 0,
+            "latticeCrispnessPct": 36.9
+          }
+        },
+        "rd": {
+          "url": "part-tree-ne-rd.png",
+          "metrics": {
+            "width": 96,
+            "height": 112,
+            "fileBytes": 10727,
+            "opaquePx": 5930,
+            "uniqueColors": 25,
+            "edgeWhiteFringePx": 0,
+            "enclosedWhiteLeakPx": 0,
+            "latticeCrispnessPct": 97.4
+          }
+        }
+      }
+    },
+    {
+      "id": "part-grand-crystal",
+      "kind": "part",
+      "label": "大マナ結晶尖塔（白ハイライト＋暗所縁）",
+      "baselineUrl": "baseline/part-grand-crystal.png",
+      "baselineMetrics": {
+        "width": 53,
+        "height": 64,
+        "fileBytes": 5457,
+        "opaquePx": 1861,
+        "uniqueColors": 1619,
+        "edgeWhiteFringePx": 0,
+        "enclosedWhiteLeakPx": 0,
+        "latticeCrispnessPct": 58.8
+      },
+      "rdUrl": "part-grand-crystal-rd.png",
+      "rdMetrics": {
+        "width": 64,
+        "height": 64,
+        "fileBytes": 3052,
+        "opaquePx": 1758,
+        "uniqueColors": 20,
+        "edgeWhiteFringePx": 1,
+        "enclosedWhiteLeakPx": 14,
+        "latticeCrispnessPct": 100.0
+      },
+      "providers": {
+        "pixellab": {
+          "url": "part-grand-crystal-pixellab.png",
+          "metrics": {
+            "width": 64,
+            "height": 64,
+            "fileBytes": 2526,
+            "opaquePx": 1173,
+            "uniqueColors": 47,
+            "edgeWhiteFringePx": 0,
+            "enclosedWhiteLeakPx": 0,
+            "latticeCrispnessPct": 90.8
+          }
+        },
+        "gemini": {
+          "url": "part-grand-crystal-gemini.png",
+          "metrics": {
+            "width": 57,
+            "height": 64,
+            "fileBytes": 6067,
+            "opaquePx": 2251,
+            "uniqueColors": 1937,
+            "edgeWhiteFringePx": 4,
+            "enclosedWhiteLeakPx": 0,
+            "latticeCrispnessPct": 53.7
+          }
+        },
+        "rd": {
+          "url": "part-grand-crystal-rd.png",
+          "metrics": {
+            "width": 64,
+            "height": 64,
+            "fileBytes": 3052,
+            "opaquePx": 1758,
+            "uniqueColors": 20,
+            "edgeWhiteFringePx": 1,
+            "enclosedWhiteLeakPx": 14,
+            "latticeCrispnessPct": 100.0
+          }
+        }
+      }
+    },
+    {
+      "id": "part-pillar",
+      "kind": "part",
+      "label": "聖域の石柱（暗所石床フリンジ）",
+      "baselineUrl": "baseline/part-pillar-nw.png",
+      "baselineMetrics": {
+        "width": 31,
+        "height": 68,
+        "fileBytes": 4674,
+        "opaquePx": 1939,
+        "uniqueColors": 1270,
+        "edgeWhiteFringePx": 0,
+        "enclosedWhiteLeakPx": 0,
+        "latticeCrispnessPct": 50.3
+      },
+      "rdUrl": "part-pillar-rd.png",
+      "rdMetrics": {
+        "width": 48,
+        "height": 72,
+        "fileBytes": 2581,
+        "opaquePx": 2210,
+        "uniqueColors": 20,
+        "edgeWhiteFringePx": 0,
+        "enclosedWhiteLeakPx": 0,
+        "latticeCrispnessPct": 97.9
+      },
+      "providers": {
+        "pixellab": {
+          "url": "part-pillar-pixellab.png",
+          "metrics": {
+            "width": 48,
+            "height": 72,
+            "fileBytes": 3947,
+            "opaquePx": 1901,
+            "uniqueColors": 48,
+            "edgeWhiteFringePx": 0,
+            "enclosedWhiteLeakPx": 0,
+            "latticeCrispnessPct": 80.6
+          }
+        },
+        "gemini": {
+          "url": "part-pillar-gemini.png",
+          "metrics": {
+            "width": 40,
+            "height": 72,
+            "fileBytes": 6173,
+            "opaquePx": 2217,
+            "uniqueColors": 1849,
+            "edgeWhiteFringePx": 9,
+            "enclosedWhiteLeakPx": 0,
+            "latticeCrispnessPct": 51.0
+          }
+        },
+        "rd": {
+          "url": "part-pillar-rd.png",
+          "metrics": {
+            "width": 48,
+            "height": 72,
+            "fileBytes": 2581,
+            "opaquePx": 2210,
+            "uniqueColors": 20,
+            "edgeWhiteFringePx": 0,
+            "enclosedWhiteLeakPx": 0,
+            "latticeCrispnessPct": 97.9
+          }
+        }
+      }
+    }
+  ]
+}

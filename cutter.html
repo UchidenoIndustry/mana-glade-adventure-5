@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>冒険5 — ドット絵パーツ切り出し＆分解スタジオ (Scene Cutter Studio)</title>
+  </head>
+  <body>
+    <div id="cutter-app">
+      <header class="ct-topbar">
+        <div class="ct-brand">
+          <span class="ct-badge">SCENE CUTTER STUDIO</span>
+          <h1>理論上限（Track ③）パーツ切り出し＆Yソート検証ツール</h1>
+        </div>
+        <div class="ct-view-tabs" role="tablist">
+          <button class="ct-tab active" data-view="cut">✂ 切り出し・編集（元画像）</button>
+          <button class="ct-tab" data-view="sheet">🧩 純白シート自動分離</button>
+          <button class="ct-tab" data-view="clean">🧼 白漏れ掃除（パーツ仕上げ）</button>
+          <button class="ct-tab" data-view="play">▶ 分解結果でライブ歩行テスト</button>
+        </div>
+        <div class="ct-nav-actions">
+          <a href="./" class="ct-btn">▶ 3エリアステージ</a>
+          <a href="./rd-compare.html" class="ct-btn">🧪 RD PNG比較</a>
+          <a href="./lab.html" class="ct-btn">← ベンチマーク比較へ</a>
+        </div>
+      </header>
+
+      <div class="ct-workspace">
+        <!-- Left Toolbar -->
+        <aside class="ct-sidebar left">
+          <section class="ct-panel">
+            <h2>1. 画像を読み込む</h2>
+            <div class="ct-file-row">
+              <label class="ct-file-btn">元シーン画像<input id="file-scene" type="file" accept="image/*" /></label>
+              <label class="ct-file-btn">空背景 (差分用)<input id="file-bg" type="file" accept="image/*" /></label>
+            </div>
+            <label class="ct-file-btn full">純白パーツシート読込<input id="file-sheet" type="file" accept="image/*" /></label>
+            <button id="btn-load-sample" class="ct-btn subtle full">Track ③ サンプル読込済み（リセット）</button>
+          </section>
+
+          <section class="ct-panel" id="panel-cut-tools">
+            <h2>2. 切り出しツール</h2>
+            <div class="ct-tool-grid">
+              <button class="ct-tool active" data-tool="diff-box" title="元画像と空背景の差分で枠内オブジェクトを自動抜き">⚡ 差分枠抜き</button>
+              <button class="ct-tool" data-tool="smart-box" title="空背景なしでも外周の色を自動判定して背景を透過">📦 スマート枠抜き</button>
+              <button class="ct-tool" data-tool="wand" title="クリックした類似色領域を選択（Shift追加 / Alt除外）">🪄 ワンド選択</button>
+              <button class="ct-tool" data-tool="brush" title="1px単位でマスクを塗り足し">✏️ ブラシ追加</button>
+              <button class="ct-tool" data-tool="eraser" title="1px単位でマスクを削る">🧽 消しゴム</button>
+              <button class="ct-tool" data-tool="anchor" title="選択中パーツの足元Yソート基準点を配置">📍 足元アンカー</button>
+            </div>
+
+            <div class="ct-slider-row">
+              <label>しきい値 (Tolerance): <strong id="val-tol">42</strong></label>
+              <input id="slider-tol" type="range" min="8" max="120" value="42" />
+            </div>
+            <div class="ct-slider-row">
+              <label>ブラシ太さ: <strong id="val-brush">2px</strong></label>
+              <input id="slider-brush" type="range" min="1" max="8" value="2" />
+            </div>
+            <div class="ct-slider-row">
+              <label>表示ズーム: <strong id="val-zoom">自動フィット</strong></label>
+              <input id="slider-zoom" type="range" min="0" max="6" value="0" />
+            </div>
+
+            <label class="ct-check"><input id="chk-fill-holes" type="checkbox" checked /><span>内部の抜け穴を自動補完</span></label>
+            <label class="ct-check"><input id="chk-drop-shadow" type="checkbox" checked /><span>地面の落ち影を自動除外</span></label>
+            <label class="ct-check"><input id="chk-show-diff" type="checkbox" /><span>差分ヒートマップを重ね表示</span></label>
+
+            <div class="ct-action-stack">
+              <button id="btn-commit-part" class="ct-btn primary full">＋ 選択マスクをパーツ登録</button>
+              <button id="btn-inpaint-bg" class="ct-btn full">🩹 選択領域の背景を自動修復</button>
+              <button id="btn-clear-sel" class="ct-btn subtle full">選択マスクをクリア</button>
+            </div>
+          </section>
+
+          <section class="ct-panel hidden" id="panel-sheet-tools">
+            <h2>純白シート自動分離</h2>
+            <p class="ct-note">Nano Banana 等で生成した純白背景（#FFFFFF）のパーツシートから、連結成分を自動検出して一括透過切り出しします。</p>
+            <div class="ct-slider-row">
+              <label>白背景しきい値: <strong id="val-white">232</strong></label>
+              <input id="slider-white" type="range" min="200" max="250" value="232" />
+            </div>
+            <div class="ct-slider-row">
+              <label>出力論理スケール: <strong id="val-sheet-scale">0.36×</strong></label>
+              <input id="slider-sheet-scale" type="range" min="15" max="100" value="36" />
+            </div>
+            <button id="btn-auto-split-sheet" class="ct-btn primary full">✨ 全パーツを自動検出＆透過抽出</button>
+            <div id="sheet-result-info" class="ct-note"></div>
+          </section>
+
+          <section class="ct-panel hidden" id="panel-clean-tools">
+            <h2>白の切り抜き漏れ掃除（仕上げ）</h2>
+            <p class="ct-note">選択中のパーツを拡大表示し、外周の白フチ・ツタや脚の間の白穴・極小ゴミを自動＆1px手動で掃除します。</p>
+
+            <div class="ct-slider-row">
+              <label>検査用背景（白漏れを浮かび上がらせる）</label>
+              <div class="ct-bg-swatches" id="clean-bg-swatches">
+                <button class="ct-swatch active" data-bg="grass" title="草原（暗緑）">🌿 草原</button>
+                <button class="ct-swatch" data-bg="magenta" title="検査マゼンタ">🟣 検査</button>
+                <button class="ct-swatch" data-bg="navy" title="夜・濃紺">🌑 濃紺</button>
+                <button class="ct-swatch" data-bg="checker" title="透過チェッカー">🏁 透過</button>
+              </div>
+            </div>
+
+            <div class="ct-slider-row">
+              <label>白判定の明るさ下限: <strong id="val-clean-lum">216</strong></label>
+              <input id="slider-clean-lum" type="range" min="160" max="248" value="216" />
+            </div>
+            <div class="ct-slider-row">
+              <label>白判定の彩度上限（低いほど純白寄り）: <strong id="val-clean-sat">24</strong></label>
+              <input id="slider-clean-sat" type="range" min="6" max="70" value="24" />
+            </div>
+            <div class="ct-slider-row">
+              <label>拡大ズーム: <strong id="val-clean-zoom">自動フィット</strong></label>
+              <input id="slider-clean-zoom" type="range" min="0" max="12" value="0" />
+            </div>
+
+            <label class="ct-check"><input id="chk-protect-highlights" type="checkbox" checked /><span>極小ハイライト保護（4px以下の瞳・光点）</span></label>
+            <label class="ct-check"><input id="chk-defringe-recolor" type="checkbox" /><span>白フチを消さずに近傍色でなじませる</span></label>
+
+            <div class="ct-action-stack">
+              <button id="btn-clean-auto" class="ct-btn primary full">⚡ おまかせ白掃除（フチ＋穴＋ゴミ）</button>
+              <div class="ct-file-row">
+                <button id="btn-clean-fringe" class="ct-btn">✨ 外周フチ1px</button>
+                <button id="btn-clean-holes" class="ct-btn">🕳 内側の白穴</button>
+              </div>
+              <div class="ct-file-row">
+                <button id="btn-clean-dust" class="ct-btn">🧹 孤立ゴミ</button>
+                <button id="btn-clean-all-parts" class="ct-btn">🌐 全パーツ一括</button>
+              </div>
+            </div>
+
+            <h2>手動ピンポイント仕上げ</h2>
+            <div class="ct-tool-grid">
+              <button class="ct-clean-tool active" data-ctool="white-wand" title="クリックした白漏れ領域を一発透過（Shiftで同色全体）">🪄 白ワンド透過</button>
+              <button class="ct-clean-tool" data-ctool="erase-px" title="1px単位で直接透過消しゴム">🧽 1px透過消し</button>
+              <button class="ct-clean-tool" data-ctool="restore-px" title="消しすぎた白い服・瞳だけ元ドットを塗り戻し">♻ 復元ブラシ</button>
+              <button id="btn-clean-undo" class="ct-btn subtle" title="Ctrl+Z で直前の掃除を取り消し">↩ 元に戻す</button>
+            </div>
+            <div id="clean-result-info" class="ct-note"></div>
+          </section>
+
+          <section class="ct-panel hidden" id="panel-play-tools">
+            <h2>ライブ歩行 Yソート検証</h2>
+            <p class="ct-note">分解した Track ③ の空背景＋切り出しパーツ上で、主人公を実際に歩かせて「木の前後の隠れ」「橋の通行」「当たり判定」「影・反射」を検証できます。</p>
+            <div class="ct-note">操作: <kbd>WASD</kbd>/<kbd>↑↓←→</kbd> 移動 / <kbd>Space</kbd> 斬撃</div>
+            <label class="ct-check"><input id="chk-play-fx" type="checkbox" checked /><span>動的影・水面反射・光条 ON</span></label>
+            <label class="ct-check"><input id="chk-play-anchors" type="checkbox" /><span>Yソート基準線・枠を表示</span></label>
+          </section>
+        </aside>
+
+        <!-- Center Pixel Canvas Stage -->
+        <main class="ct-stage">
+          <div class="ct-canvas-scroll" id="canvas-scroll">
+            <div class="ct-canvas-wrap" id="canvas-wrap">
+              <canvas id="cutter-canvas" width="480" height="270"></canvas>
+            </div>
+          </div>
+          <div class="ct-statusbar">
+            <span id="status-msg">Track ③ の分解済み 13 パーツ＋空背景を読み込みました。枠ドラッグで新規切り出し、または「▶ ライブ歩行テスト」で動かして確認できます。</span>
+            <span id="cursor-coords">X: 0, Y: 0</span>
+          </div>
+        </main>
+
+        <!-- Right Parts & Export Inspector -->
+        <aside class="ct-sidebar right">
+          <section class="ct-panel grow">
+            <div class="ct-panel-head">
+              <h2>切り出しパーツ一覧 (<span id="parts-count">0</span>)</h2>
+            </div>
+            <div id="parts-list" class="ct-parts-list"></div>
+          </section>
+
+          <section class="ct-panel" id="selected-part-panel">
+            <h2>選択中パーツ詳細</h2>
+            <div class="ct-preview-box">
+              <canvas id="part-preview-canvas" width="96" height="96"></canvas>
+            </div>
+            <div class="ct-prop-form">
+              <label>ID / 名前 <input id="prop-name" type="text" value="" /></label>
+              <div class="ct-two-col">
+                <label>X <input id="prop-x" type="number" /></label>
+                <label>Y <input id="prop-y" type="number" /></label>
+              </div>
+              <div class="ct-two-col">
+                <label>足元Y <input id="prop-ay" type="number" /></label>
+                <label>レイヤー
+                  <select id="prop-layer">
+                    <option value="prop">prop (Yソート)</option>
+                    <option value="bridge">bridge (床面)</option>
+                    <option value="guardian">guardian (浮遊)</option>
+                  </select>
+                </label>
+              </div>
+              <div class="ct-file-row">
+                <button id="btn-dl-part" class="ct-btn">💾 このPNG保存</button>
+                <button id="btn-del-part" class="ct-btn danger">🗑 削除</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="ct-panel">
+            <h2>一括エクスポート</h2>
+            <div class="ct-action-stack">
+              <button id="btn-dl-bg" class="ct-btn full">🖼 空背景 PNG を保存</button>
+              <button id="btn-dl-manifest" class="ct-btn primary full">📦 manifest.json を書き出し</button>
+              <button id="btn-dl-sheet" class="ct-btn full">🧩 全パーツまとめスプライトPNG保存</button>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+    <script type="module" src="/src/cutter.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "mana-glade-adventure-5",
+  "version": "5.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5177",
+    "build": "tsc --noEmit && vite build",
+    "build:pages": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4177",
+    "assets:code": "node scripts/build-code-assets.cjs",
+    "assets:extract": "python3 scripts/extract-hybrid-assets.py",
+    "assets:rd": "python3 scripts/build-rd-stage.py --phase assemble"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  }
+}
